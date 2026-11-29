@@ -33,5 +33,11 @@ class ApiControllerTests {
         mockMvc.perform(get("/api/projects/portfolio/comments"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(0));
+
+        mockMvc.perform(get("/api/projects/unknown/comments"))
+                .andExpect(status().isNotFound());
+
+        mockMvc.perform(get("/api/projects/unknown"))
+                .andExpect(status().isNotFound());
     }
 }

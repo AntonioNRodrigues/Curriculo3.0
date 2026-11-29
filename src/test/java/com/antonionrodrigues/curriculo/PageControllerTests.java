@@ -60,5 +60,13 @@ class PageControllerTests {
                 .andExpect(status().isOk())
                 .andExpect(view().name("project"))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Portfolio Pessoal")));
+
+        mockMvc.perform(get("/projects/does-not-exist"))
+                .andExpect(status().isNotFound());
+
+        mockMvc.perform(get("/cv").param("eduSort", "end").param("eduOrder", "asc"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("cv"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Universidade")));
     }
 }
