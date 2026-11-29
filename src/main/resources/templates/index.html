@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Início')}"></head>
+<body>
+<header th:replace="~{fragments :: header('home')}"></header>
+
+<main>
+    <section class="hero">
+        <img class="hero-image" th:src="@{/images/hero.jpg}" alt="António Rodrigues">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <p class="eyebrow">Currículo &amp; portfólio</p>
+            <h1>Olá, sou o <span th:text="${profile.firstName}">António</span>.</h1>
+            <p class="hero-lead">
+                Professor de Educação Física, programador Java e estudante de Engenharia Informática.
+                Este site reúne o meu percurso, a minha formação e os projetos em que tenho trabalhado.
+            </p>
+            <div class="hero-actions">
+                <a class="button button-primary" th:href="@{/cv}">Ver currículo</a>
+                <a class="button button-ghost" th:href="@{/projects}">Explorar projetos</a>
+            </div>
+            <ul class="hero-facts">
+                <li><strong th:text="${experienceCount}">22</strong> experiências profissionais</li>
+                <li><strong th:text="${educationCount}">14</strong> formações e certificações</li>
+                <li><strong>2010</strong> a programar em Java</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section container">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Percurso</p>
+                <h2>Desporto, ensino e software</h2>
+            </div>
+            <a class="text-link" th:href="@{/cv}">Ver o currículo completo &rarr;</a>
+        </div>
+        <div class="feature-grid">
+            <article class="feature-card">
+                <span class="feature-icon">🎓</span>
+                <h3>Formação</h3>
+                <p>Ciências do Desporto e Educação Física, Engenharia Informática e certificações Oracle em Java SE e Java EE.</p>
+                <a class="text-link" th:href="@{/cv}">Formação &rarr;</a>
+            </article>
+            <article class="feature-card">
+                <span class="feature-icon">🏫</span>
+                <h3>Ensino</h3>
+                <p>Mais de uma década a leccionar Educação Física, natação e actividades de desporto aventura.</p>
+                <a class="text-link" th:href="@{/cv}">Experiência &rarr;</a>
+            </article>
+            <article class="feature-card">
+                <span class="feature-icon">☕</span>
+                <h3>Java &amp; Spring</h3>
+                <p>Do JSP e servlets ao Spring Boot 4, com foco em código legível, testes e boas práticas.</p>
+                <a class="text-link" th:href="@{/projects}">Projetos &rarr;</a>
+            </article>
+        </div>
+    </section>
+
+    <section class="section section-muted">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Portfólio</p>
+                    <h2>Projetos em destaque</h2>
+                </div>
+                <a class="text-link" th:href="@{/projects}">Todos os projetos &rarr;</a>
+            </div>
+            <div class="project-grid">
+                <article class="project-card" th:each="project, iter : ${projects}" th:if="${iter.index < 3}">
+                    <span class="project-icon" th:text="${project.icon}">🌐</span>
+                    <h3 th:text="${project.title}">Portfolio Pessoal</h3>
+                    <p th:text="${project.summary}">Resumo do projeto.</p>
+                    <a class="text-link" th:href="@{/projects/{slug}(slug=${project.slug})}">Ver projeto &rarr;</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section container">
+        <div class="callout">
+            <div>
+                <p class="eyebrow">Contacto</p>
+                <h2>Vamos conversar?</h2>
+                <p>Estou disponível para oportunidades em desenvolvimento Java e projetos web.</p>
+            </div>
+            <div class="callout-actions">
+                <a class="button button-primary" th:href="'mailto:' + ${profile.email}">Enviar email</a>
+                <a class="button button-ghost" th:href="${profile.social.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+<script th:src="@{/js/site.js}"></script>
+</body>
+</html>

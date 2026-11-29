@@ -1,0 +1,66 @@
+spring:
+  application:
+    name: curriculo
+  datasource:
+    url: jdbc:h2:mem:curriculo;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  thymeleaf:
+    cache: false
+
+server:
+  port: 8080
+  error:
+    whitelabel:
+      enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+site:
+  profile:
+    firstName: António
+    lastName: Rodrigues
+    fullName: António Rodrigues
+    email: antonio.n.rodrigues@gmail.com
+    mobile: ""
+    nationality: Português
+    birthDate: "1981-03-06"
+    gender: Masculino
+    bio: >
+      Chamo-me António Rodrigues e vivo em Lisboa. Licenciei-me em Ciências do Desporto e
+      Educação Física pela F.C.D.E.F. da Universidade de Coimbra. Tenho trabalhado,
+      essencialmente, como professor de Educação Física, de natação e monitor na área do
+      desporto aventura.
+
+      A partir de 2010 comecei a interessar-me pela programação, tendo obtido as
+      certificações Oracle Certified Professional, Java SE 6 Programmer e Oracle Certified
+      Expert, Java EE 6 Web Component Developer. Em 2013 iniciei o curso de Engenharia
+      Informática na Faculdade de Ciências da Universidade de Lisboa.
+
+      Esta aplicação web é uma forma de exercitar o que tenho aprendido e de explorar
+      novas linguagens e tecnologias.
+    social:
+      linkedin: https://www.linkedin.com/in/ant%C3%B3nio-rodrigues-31a552163/
+      facebook: https://www.facebook.com/antonio.rodrigues.3150
+      twitter: https://twitter.com/Antonio_N_R
+      github: https://github.com/AntonioNRodrigues
+      googlePlus: ""
+
+logging:
+  level:
+    root: INFO
+    com.antonionrodrigues: INFO

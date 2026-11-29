@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Currículo')}"></head>
+<body>
+<header th:replace="~{fragments :: header('cv')}"></header>
+
+<main>
+    <section class="page-hero page-hero-cv">
+        <div class="container">
+            <p class="eyebrow">Currículo</p>
+            <h1 th:text="${profile.fullName}">António Rodrigues</h1>
+            <p class="page-lead">
+                Professor de Educação Física e desenvolvedor Java. Percurso, formação e competências
+                reunidos numa linha temporal.
+            </p>
+            <ul class="contact-list">
+                <li><span>Email</span><a th:href="'mailto:' + ${profile.email}" th:text="${profile.email}">email</a></li>
+                <li><span>Nacionalidade</span><strong th:text="${profile.nationality}">Português</strong></li>
+                <li><span>Localização</span><strong>Lisboa, Portugal</strong></li>
+                <li th:if="${!#strings.isEmpty(profile.mobile)}"><span>Telefone</span><strong th:text="${profile.mobile}">—</strong></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="container section">
+        <form class="sort-form" method="get" th:action="@{/cv}" aria-label="Ordenação do currículo">
+            <fieldset>
+                <legend>Educação</legend>
+                <label>
+                    Ordenar por
+                    <select name="eduSort">
+                        <option th:each="sort : ${educationSorts}"
+                                th:value="${sort.name()}"
+                                th:text="${sort.label}"
+                                th:selected="${sort == eduSort}">Início</option>
+                    </select>
+                </label>
+                <label>
+                    Ordem
+                    <select name="eduOrder">
+                        <option value="desc" th:selected="${eduOrder == 'desc'}">Mais recente primeiro</option>
+                        <option value="asc" th:selected="${eduOrder == 'asc'}">Mais antigo primeiro</option>
+                    </select>
+                </label>
+            </fieldset>
+            <fieldset>
+                <legend>Experiência</legend>
+                <label>
+                    Ordenar por
+                    <select name="expSort">
+                        <option th:each="sort : ${experienceSorts}"
+                                th:value="${sort.name()}"
+                                th:text="${sort.label}"
+                                th:selected="${sort == expSort}">Início</option>
+                    </select>
+                </label>
+                <label>
+                    Ordem
+                    <select name="expOrder">
+                        <option value="desc" th:selected="${expOrder == 'desc'}">Mais recente primeiro</option>
+                        <option value="asc" th:selected="${expOrder == 'asc'}">Mais antigo primeiro</option>
+                    </select>
+                </label>
+            </fieldset>
+            <button class="button button-primary" type="submit">Atualizar</button>
+        </form>
+    </section>
+
+    <section class="container section cv-block">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Formação</p>
+                <h2>Educação</h2>
+            </div>
+            <a class="text-link" href="#experience">Ir para experiência &darr;</a>
+        </div>
+
+        <div class="cv-group" th:each="group : ${educationGroups}" th:id="${group.key}">
+            <h3 class="cv-group-title" th:text="${group.label}">Universidade</h3>
+            <p class="empty-state" th:if="${#lists.isEmpty(group.items)}">Sem registos nesta categoria.</p>
+            <article class="timeline-item" th:each="education : ${group.items}">
+                <div class="timeline-period" th:text="${education.period}">2012</div>
+                <div class="timeline-body">
+                    <h4 th:text="${education.title}">Título</h4>
+                    <p class="timeline-org" th:text="${education.organisation}">Entidade</p>
+                    <p th:text="${education.description}">Descrição</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="section section-muted" id="experience">
+        <div class="container cv-block">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Percurso profissional</p>
+                    <h2>Experiência</h2>
+                </div>
+                <a class="text-link" href="#university">Voltar à formação &uarr;</a>
+            </div>
+
+            <div class="cv-group" th:each="group : ${experienceGroups}" th:id="${group.key}">
+                <h3 class="cv-group-title" th:text="${group.label}">Docência</h3>
+                <p class="empty-state" th:if="${#lists.isEmpty(group.items)}">Sem registos nesta categoria.</p>
+                <article class="timeline-item" th:each="experience : ${group.items}">
+                    <div class="timeline-period">
+                        <span th:text="${experience.period}">09/2010 – 08/2015</span>
+                        <small th:if="${experience.note != null and !experience.note.isEmpty()}"
+                               th:text="|(${experience.note})|">(ocasional)</small>
+                    </div>
+                    <div class="timeline-body">
+                        <h4 th:text="${experience.job}">Função</h4>
+                        <p class="timeline-org" th:text="${experience.place}">Local</p>
+                        <p th:text="${experience.activities}">Actividades</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+<script th:src="@{/js/site.js}"></script>
+</body>
+</html>
