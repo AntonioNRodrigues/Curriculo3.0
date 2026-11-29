@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Erro')}"></head>
+<body>
+<header th:replace="~{fragments :: header('')}"></header>
+
+<main class="container section error-page">
+    <p class="eyebrow">Erro</p>
+    <h1 th:text="${status != null ? status : 'Erro'}">404</h1>
+    <p class="page-lead" th:text="${message != null and !message.isEmpty() ? message : 'Não foi possível encontrar esta página.'}">
+        Não foi possível encontrar esta página.
+    </p>
+    <div class="hero-actions">
+        <a class="button button-primary" th:href="@{/}">Voltar ao início</a>
+        <a class="button button-ghost" th:href="@{/cv}">Ver currículo</a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+<script th:src="@{/js/site.js}"></script>
+</body>
+</html>

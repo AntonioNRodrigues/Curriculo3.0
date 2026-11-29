@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Projetos')}"></head>
+<body>
+<header th:replace="~{fragments :: header('projects')}"></header>
+
+<main>
+    <section class="page-hero page-hero-projects">
+        <div class="container">
+            <p class="eyebrow">Portfólio</p>
+            <h1>Projetos</h1>
+            <p class="page-lead">
+                Experiências de aprendizagem que passaram por Java, web, bases de dados e desporto.
+                Cada projeto tem uma página com detalhes e comentários.
+            </p>
+        </div>
+    </section>
+
+    <section class="container section">
+        <div class="project-grid project-grid-large">
+            <article class="project-card" th:each="project : ${projects}">
+                <div class="project-card-top">
+                    <span class="project-icon" th:text="${project.icon}">🌐</span>
+                    <span class="comment-count">
+                        <span th:text="${commentCounts[project.slug]}">0</span> comentários
+                    </span>
+                </div>
+                <h2 th:text="${project.title}">Projeto</h2>
+                <p th:text="${project.summary}">Resumo do projeto.</p>
+                <ul class="tag-list" th:if="${project.tags != null and !project.tags.isEmpty()}">
+                    <li th:each="tag : ${#strings.arraySplit(project.tags, ',')}" th:text="${#strings.trim(tag)}">Java</li>
+                </ul>
+                <a class="text-link" th:href="@{/projects/{slug}(slug=${project.slug})}">Ver detalhes e comentários &rarr;</a>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+<script th:src="@{/js/site.js}"></script>
+</body>
+</html>

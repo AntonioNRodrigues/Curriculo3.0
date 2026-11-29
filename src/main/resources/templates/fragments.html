@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · ' + ${profile.fullName}">Currículo</title>
+    <meta name="description" th:content="${profile.fullName} + ' — currículo, percurso profissional e projetos.'">
+    <meta name="author" th:content="${profile.fullName}">
+    <link rel="icon" type="image/x-icon" th:href="@{/images/favicon.ico}">
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+
+<header th:fragment="header(active)" class="site-header">
+    <div class="container nav-shell">
+        <a class="brand" th:href="@{/}" aria-label="Página inicial">
+            <span class="brand-mark" th:text="${profile.initials()}">AR</span>
+            <span class="brand-text">
+                <strong th:text="${profile.fullName}">António Rodrigues</strong>
+                <small>Java · Spring · Desporto</small>
+            </span>
+        </a>
+        <button class="nav-toggle" type="button" aria-controls="site-menu" aria-expanded="false" data-nav-toggle>
+            Menu
+        </button>
+        <nav id="site-menu" class="site-menu" aria-label="Navegação principal">
+            <a th:href="@{/}" th:classappend="${active == 'home'} ? 'active'">Início</a>
+            <a th:href="@{/cv}" th:classappend="${active == 'cv'} ? 'active'">Currículo</a>
+            <a th:href="@{/projects}" th:classappend="${active == 'projects'} ? 'active'">Projetos</a>
+            <a th:href="@{/about}" th:classappend="${active == 'about'} ? 'active'">Sobre</a>
+        </nav>
+    </div>
+</header>
+
+<footer th:fragment="footer" class="site-footer">
+    <div class="container footer-shell">
+        <div>
+            <p class="footer-name" th:text="${profile.fullName}">António Rodrigues</p>
+            <p class="footer-note">Currículo e portfólio pessoal. Reconstruído com Java 25 e Spring Boot 4.</p>
+        </div>
+        <div class="footer-links">
+            <a th:href="${profile.social.github}" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a th:href="${profile.social.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a th:href="'mailto:' + ${profile.email}">Email</a>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <span>&copy; <span th:text="${currentYear}">2026</span> <span th:text="${profile.fullName}">António Rodrigues</span></span>
+        <a th:href="@{/actuator/health}">Estado do serviço</a>
+    </div>
+</footer>
+
+</body>
+</html>

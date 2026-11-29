@@ -1,0 +1,12 @@
+# Optional PostgreSQL configuration. Activate with SPRING_PROFILES_ACTIVE=postgres.
+# The schema is created by Hibernate; use a dedicated database for this application.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/curriculo}
+    username: ${DB_USERNAME:curriculo}
+    password: ${DB_PASSWORD:curriculo}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false

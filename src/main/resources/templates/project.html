@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${project.title})}"></head>
+<body>
+<header th:replace="~{fragments :: header('projects')}"></header>
+
+<main>
+    <section class="page-hero page-hero-project">
+        <div class="container">
+            <a class="back-link" th:href="@{/projects}">&larr; Todos os projetos</a>
+            <p class="eyebrow">Projeto</p>
+            <h1><span th:text="${project.icon}">🌐</span> <span th:text="${project.title}">Projeto</span></h1>
+            <p class="page-lead" th:text="${project.summary}">Resumo do projeto.</p>
+            <ul class="tag-list" th:if="${project.tags != null and !project.tags.isEmpty()}">
+                <li th:each="tag : ${#strings.arraySplit(project.tags, ',')}" th:text="${#strings.trim(tag)}">Java</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="container section project-detail">
+        <div class="project-description">
+            <h2>Sobre o projeto</h2>
+            <p th:text="${project.description}">Descrição do projeto.</p>
+        </div>
+
+        <div class="project-meta">
+            <p class="eyebrow">Estado</p>
+            <p class="meta-value">Concluído</p>
+            <p class="eyebrow">Comentários</p>
+            <p class="meta-value" th:text="${commentCount}">0</p>
+        </div>
+    </section>
+
+    <section class="section section-muted" id="comments">
+        <div class="container comments-layout">
+            <div class="comments-column">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Conversa</p>
+                        <h2>Comentários</h2>
+                    </div>
+                </div>
+
+                <div class="alert alert-success" th:if="${commentAdded}">
+                    Obrigado! O comentário foi publicado.
+                </div>
+
+                <p class="empty-state" th:if="${#lists.isEmpty(comments)}">
+                    Ainda não há comentários neste projeto. Sê o primeiro a comentar.
+                </p>
+
+                <article class="comment" th:each="comment : ${comments}">
+                    <div class="comment-head">
+                        <strong th:text="${comment.author}">Nome</strong>
+                        <time th:text="${comment.createdAt}">29/11/2026 12:00</time>
+                    </div>
+                    <p th:text="${comment.content}">Comentário.</p>
+                </article>
+            </div>
+
+            <aside class="comment-form-card">
+                <h2>Deixar comentário</h2>
+                <p>Partilha uma opinião, uma pergunta ou uma sugestão.</p>
+                <form th:object="${commentForm}"
+                      th:action="@{/projects/{slug}/comments(slug=${project.slug})}"
+                      method="post" class="comment-form">
+                    <div class="field">
+                        <label for="author">Nome</label>
+                        <input id="author" type="text" th:field="*{author}" maxlength="80" autocomplete="name">
+                        <p class="field-error" th:if="${#fields.hasErrors('author')}" th:errors="*{author}">Erro</p>
+                    </div>
+                    <div class="field">
+                        <label for="content">Comentário</label>
+                        <textarea id="content" th:field="*{content}" rows="5" maxlength="2000"></textarea>
+                        <p class="field-error" th:if="${#fields.hasErrors('content')}" th:errors="*{content}">Erro</p>
+                    </div>
+                    <button class="button button-primary" type="submit">Publicar comentário</button>
+                </form>
+            </aside>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+<script th:src="@{/js/site.js}"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Sobre')}"></head>
+<body>
+<header th:replace="~{fragments :: header('about')}"></header>
+
+<main>
+    <section class="page-hero page-hero-about">
+        <div class="container">
+            <p class="eyebrow">Sobre</p>
+            <h1>Do desporto à programação</h1>
+            <p class="page-lead">Uma carreira construída entre o ensino, o movimento e o software.</p>
+        </div>
+    </section>
+
+    <section class="container section about-grid">
+        <div class="about-photo">
+            <img th:src="@{/images/about.jpg}" alt="António Rodrigues">
+            <div class="about-card">
+                <p class="eyebrow">Em resumo</p>
+                <ul class="fact-list">
+                    <li><span>Nome</span><strong th:text="${profile.fullName}">António Rodrigues</strong></li>
+                    <li><span>Email</span><a th:href="'mailto:' + ${profile.email}" th:text="${profile.email}">email</a></li>
+                    <li><span>Nacionalidade</span><strong th:text="${profile.nationality}">Português</strong></li>
+                    <li><span>Localização</span><strong>Lisboa, Portugal</strong></li>
+                </ul>
+            </div>
+        </div>
+        <div class="about-text">
+            <h2>Quem sou</h2>
+            <p class="prose" th:text="${profile.bio}">Texto de apresentação.</p>
+            <div class="social-row">
+                <a class="button button-ghost" th:href="${profile.social.github}" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a class="button button-ghost" th:href="${profile.social.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a class="button button-primary" th:href="@{/cv}">Ver currículo</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-muted">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Competências</p>
+                    <h2>O que trago para a mesa</h2>
+                </div>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <span class="feature-icon">🧠</span>
+                    <h3>Java &amp; Spring</h3>
+                    <p>Aplicações web com Spring MVC, Spring Boot, Thymeleaf, JPA e bases de dados relacionais.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon">🧪</span>
+                    <h3>Qualidade</h3>
+                    <p>Testes com JUnit 5, MockMvc, validação de dados, tratamento de erros e código legível.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon">🤝</span>
+                    <h3>Ensino</h3>
+                    <p>Capacidade de explicar conceitos complexos, planear e acompanhar pessoas em aprendizagem.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+<script th:src="@{/js/site.js}"></script>
+</body>
+</html>
